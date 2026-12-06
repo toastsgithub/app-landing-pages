@@ -302,7 +302,7 @@ a.download:hover {
   transform: translateX(50%) rotate(45deg);
 }
 
-.downloadStatus {
+.downloadAccess {
   margin-block-start: 0.4rem;
   color: var(--muted);
   font-size: 0.8125rem;
@@ -509,10 +509,5 @@ a.download:hover {
 @media (forced-colors: active) {
   .download {
     border: 1px solid ButtonText;
-  }
-
-  .download:disabled {
-    border-color: GrayText;
-    color: GrayText;
   }
 }

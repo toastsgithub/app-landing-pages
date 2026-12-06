@@ -1,28 +1,15 @@
 import Image from "next/image";
-import { assetPath, content, paths, type Locale } from "./content";
+import { androidDownloadUrl, assetPath, content, paths, type Locale } from "./content";
 import styles from "./landing.module.css";
 
 function Download({ copy }: { copy: (typeof content)[Locale]["download"] }) {
-  const value = copy.href?.trim() ?? "";
-  const url = URL.canParse(value) ? new URL(value) : undefined;
-  const href = url?.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
-  const label = (
-    <>
-      <span className={styles.downloadIcon} aria-hidden="true" />
-      {copy.label}
-    </>
-  );
-
-  if (href) {
-    return <a className={styles.download} href={href}>{label}</a>;
-  }
-
   return (
     <div>
-      <button className={styles.download} type="button" disabled aria-describedby="download-status">
-        {label}
-      </button>
-      <p className={styles.downloadStatus} id="download-status">{copy.unavailable}</p>
+      <a className={styles.download} href={androidDownloadUrl} aria-describedby="download-access">
+        <span className={styles.downloadIcon} aria-hidden="true" />
+        {copy.label}
+      </a>
+      <p className={styles.downloadAccess} id="download-access">{copy.access}</p>
     </div>
   );
 }

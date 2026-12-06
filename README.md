@@ -13,7 +13,7 @@ npm run start
 
 ## Download and site URLs
 
-Set `SNOWTRACE_ANDROID_URL_ZH` and `SNOWTRACE_ANDROID_URL_EN` before building to provide approved public HTTPS download destinations for each locale. An empty or invalid value displays the locale’s unavailable state. The page evaluates these values during the build.
+Both Snowtrace download links use the same fixed Android release asset URL in `app/snowtrace/_site/content.ts`. Update that URL manually for each release. The current asset requires GitHub repository access and is linked from the protected Preview. For a public deployment, use a release asset that allows public downloads.
 
 `SNOWTRACE_SITE_URL` optionally sets the origin for canonical and alternate-language URLs. Vercel builds use `VERCEL_URL` by default, when available.
 

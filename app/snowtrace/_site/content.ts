@@ -9,6 +9,9 @@ export const paths = {
 
 export const assetPath = "/snowtrace";
 
+export const androidDownloadUrl =
+  "https://github.com/toastsgithub/app-landing-pages/releases/download/snowtrace-v1.0.27/snowtrace-v1.0.27-android-arm64-v8a.apk";
+
 const timelineImage = {
   src: `${assetPath}/timeline-multiphoto.webp`,
   width: 594,
@@ -31,9 +34,8 @@ export const content = {
     ],
     mobileIntroduction: ["用图文记下此刻，", "用日历和标签找回那一天。"],
     download: {
-      href: process.env.SNOWTRACE_ANDROID_URL_ZH,
       label: "下载 Android 版",
-      unavailable: "Android 版暂未开放公开下载。",
+      access: "下载需要 GitHub 仓库访问权限。",
     },
     preview: {
       ...timelineImage,
@@ -57,9 +59,8 @@ export const content = {
     ],
     mobileIntroduction: ["Save it in words and photos.", "Find it again by date or tag."],
     download: {
-      href: process.env.SNOWTRACE_ANDROID_URL_EN,
       label: "Get it for Android",
-      unavailable: "A public Android download isn’t available yet.",
+      access: "Requires GitHub repository access.",
     },
     preview: {
       ...timelineImage,
