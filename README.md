@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App landing pages
 
-## Getting Started
+This Next.js site uses the App Router. Snowtrace is available at `/snowtrace/zh` and `/snowtrace/en`. The root and `/snowtrace` temporarily redirect to Chinese. Snowtrace’s shared layout, components, and locale content live in `app/snowtrace/_site`. Place future products in their own route prefixes.
 
-First, run the development server:
+## Local checks
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm ci
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Download and site URLs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Both Snowtrace download links use the same fixed Android release asset URL in `app/snowtrace/_site/content.ts`. Update that URL manually for each release. The current asset requires GitHub repository access and is linked from the protected Preview. For a public deployment, use a release asset that allows public downloads.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`SNOWTRACE_SITE_URL` optionally sets the origin for canonical and alternate-language URLs. Vercel builds use `VERCEL_URL` by default, when available.
 
-## Learn More
+## Snowtrace assets
 
-To learn more about Next.js, take a look at the following resources:
+The timeline uses the standalone Chinese-language screen image selected in the Snowtrace Pencil artboards for this Preview. The screen layer in both desktop artboards and the mobile artboard references `images/homepage-previews/jK6ub.png` (594 × 1324). The site serves an optimized WebP copy at its original dimensions, and CSS renders the phone body. The page uses the app’s own Android launcher icon.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Chiron GoRound TC webfont is a Google Fonts subset for the landing-page copy, distributed under the [SIL Open Font License](public/snowtrace/chiron-goround-OFL.txt).

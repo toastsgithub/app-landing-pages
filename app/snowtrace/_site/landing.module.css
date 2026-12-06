@@ -1,0 +1,513 @@
+@font-face {
+  font-family: "Chiron GoRound";
+  src: url("/snowtrace/chiron-goround.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.site {
+  --paper: #fcfbfa;
+  --lavender: #e6e4f4;
+  --ink: #27212b;
+  --muted: #504857;
+  --quiet: #625b6c;
+  --focus: #6742a5;
+  --text-inset: clamp(1.25rem, 3.98cqw, 4.5rem);
+  --panel-inset: clamp(0.5rem, 1.275cqw, 1.0625rem);
+
+  min-block-size: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Chiron GoRound", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.container {
+  position: relative;
+  inline-size: min(100%, 1332px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.site main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 0.5rem;
+  inset-inline-start: var(--text-inset);
+  padding: 0.65rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 6rem;
+  padding: 0.75rem var(--text-inset);
+}
+
+.brand,
+.sections,
+.languages {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.brand {
+  gap: 0.625rem;
+  font-size: clamp(1.25rem, 2cqw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.brand img {
+  flex: none;
+  inline-size: clamp(1.8125rem, 2.75cqw, 2.25rem);
+  block-size: auto;
+  border-radius: 22%;
+}
+
+.sections {
+  justify-content: center;
+  gap: 2rem;
+  font-size: 0.9375rem;
+}
+
+.languages {
+  justify-self: end;
+  gap: 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.languages a {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.375rem;
+}
+
+.languages a:hover,
+.languages a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.languages a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  padding-block-end: var(--panel-inset);
+}
+
+.headline,
+.intro,
+.signature {
+  margin-inline: var(--text-inset);
+}
+
+.headline {
+  grid-area: 1 / 1;
+  max-inline-size: 59%;
+  min-block-size: clamp(17.5rem, 27.55cqw, 22.9375rem);
+  padding-block: clamp(1.625rem, 3.1cqw, 2.625rem) 1.375rem;
+}
+
+.eyebrow,
+.signatureName {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  line-height: 1.2;
+}
+
+.eyebrow span {
+  margin-inline: 0.55em;
+}
+
+.headline h1 {
+  --first-line: clamp(2.75rem, 6.61cqw, 5.5rem);
+  --second-line: clamp(2.75rem, 6.68cqw, 5.5625rem);
+  --title-gap: clamp(0.65rem, 1.6cqw, 1.5rem);
+
+  margin-block-start: 0.9375rem;
+  margin-inline-start: -0.055em;
+  font-size: var(--first-line);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.034em;
+}
+
+.site[data-locale="zh"] h1 {
+  --first-line: clamp(3rem, 7.583cqw, 6.3125rem);
+  --second-line: clamp(3rem, 8.108cqw, 6.75rem);
+  --title-gap: clamp(0.45rem, 0.97cqw, 0.8125rem);
+
+  letter-spacing: -0.058em;
+}
+
+.headline strong,
+.headline h1 span {
+  display: block;
+}
+
+.headline strong {
+  font-weight: 700;
+}
+
+.headline h1 span {
+  margin-block-start: var(--title-gap);
+  font-size: var(--second-line);
+  line-height: 1.18;
+}
+
+.panel {
+  position: relative;
+  grid-area: 2 / 1 / 4;
+  overflow: hidden;
+  min-block-size: clamp(23.75rem, 34.55cqw, 28.75rem);
+  margin-inline: var(--panel-inset);
+  border-radius: 1.25rem;
+  background: var(--lavender);
+}
+
+.panel::before {
+  position: absolute;
+  inset-inline-start: 12.63%;
+  inset-block-end: 1.25rem;
+  inline-size: 78.58%;
+  aspect-ratio: 1020 / 262;
+  background: url("/snowtrace/waves.webp") center / contain no-repeat;
+  content: "";
+}
+
+.intro,
+.signature {
+  position: relative;
+}
+
+.intro {
+  grid-area: 2 / 1;
+  max-inline-size: min(55%, 37rem);
+  align-self: start;
+  padding-block: clamp(1.5rem, 3cqw, 2.5rem) 1.25rem;
+}
+
+.lead {
+  font-size: clamp(1.125rem, 2.03cqw, 1.6875rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.desktopDescription,
+.mobileDescription {
+  margin-block: clamp(1rem, 1.75cqw, 1.4375rem) clamp(1.5rem, 2.9cqw, 2.4375rem);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.51cqw, 1.25rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.desktopDescription span,
+.mobileDescription span {
+  display: block;
+}
+
+.mobileDescription {
+  display: none;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  max-inline-size: 100%;
+  min-block-size: 3.75rem;
+  padding: 0.625rem 2.1rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+a.download:hover {
+  background: #443750;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.downloadIcon {
+  position: relative;
+  flex: 0 0 1rem;
+  height: 0.5rem;
+  margin-block-start: 0.4rem;
+  border: 1.5px solid currentColor;
+  border-block-start: 0;
+  border-radius: 0 0 2px 2px;
+}
+
+.downloadIcon::before,
+.downloadIcon::after {
+  position: absolute;
+  content: "";
+}
+
+.downloadIcon::before {
+  inset: -0.51rem 50% auto auto;
+  height: 0.58rem;
+  border-inline-start: 1.5px solid currentColor;
+  translate: 50%;
+}
+
+.downloadIcon::after {
+  inset: -0.27rem 50% auto auto;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateX(50%) rotate(45deg);
+}
+
+.downloadAccess {
+  margin-block-start: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.preview {
+  --phone-width: clamp(13.75rem, 23.4985cqw, 19.5625rem);
+
+  z-index: 1;
+  grid-area: 1 / 1 / 4;
+  justify-self: end;
+  align-self: start;
+  inline-size: var(--phone-width);
+  margin-block: 3.5rem 1.5rem;
+  margin-inline-end: calc(22.5976cqw - var(--phone-width) / 2);
+  text-align: center;
+}
+
+.phone {
+  overflow: hidden;
+  aspect-ratio: 313 / 678;
+  transform: rotate(2deg);
+  border: clamp(5px, 0.601cqw, 8px) solid #2a2e29;
+  border-radius: clamp(1.75rem, 3.3cqw, 2.75rem);
+  background: #f7f8f7;
+  box-shadow: 0 20px 40px rgb(39 54 32 / 9%);
+}
+
+.phone img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.preview figcaption {
+  margin-block-start: 0.9rem;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+}
+
+.signature {
+  grid-area: 3 / 1;
+  justify-self: start;
+  max-inline-size: 55%;
+  padding-block: 0.75rem 1.875rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.signatureName {
+  margin-block-end: 0.35rem;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 52rem) {
+  .site {
+    --text-inset: 1.25rem;
+    --panel-inset: 0.5rem;
+  }
+
+  .header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 0.375rem;
+    min-block-size: 4.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .sections {
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  .languages {
+    gap: 0;
+    font-size: 0.8125rem;
+  }
+
+  .languages a {
+    padding-inline: 0.25rem;
+  }
+
+  .hero {
+    grid-template-rows: repeat(4, auto);
+  }
+
+  .headline {
+    max-inline-size: none;
+    min-block-size: auto;
+    padding-block: 1.875rem 1.125rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+  }
+
+  .headline h1 {
+    --first-line: clamp(2.2rem, 11.3cqw, 4.5rem);
+    --second-line: clamp(2.2rem, 11.3cqw, 4.5rem);
+    --title-gap: 0.1875rem;
+  }
+
+  .site[data-locale="zh"] h1 {
+    --first-line: clamp(2.75rem, 14.36cqw, 4.5rem);
+    --second-line: clamp(2.75rem, 14.87cqw, 4.625rem);
+    --title-gap: 0.1875rem;
+  }
+
+  .intro {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  .lead,
+  .desktopDescription,
+  .signatureName {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: block;
+    margin-block: 0 1.375rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  .download {
+    min-block-size: 3rem;
+    padding-inline: 1.125rem;
+    font-size: 1rem;
+  }
+
+  .panel {
+    grid-area: 3 / 1 / 5;
+    min-block-size: auto;
+    margin-block-start: 4.875rem;
+  }
+
+  .panel::before {
+    inset-inline-start: 0;
+    inset-block: 32.3% auto;
+    inline-size: 100%;
+    aspect-ratio: 374 / 158;
+    background-image: url("/snowtrace/waves-mobile.webp");
+  }
+
+  .preview {
+    grid-area: 3 / 1;
+    justify-self: center;
+    inline-size: min(55.64%, 13.5625rem);
+    margin: 1.125rem 0 0;
+  }
+
+  .phone {
+    aspect-ratio: 217 / 470;
+    transform: none;
+    border-width: 5px;
+    border-radius: 1.9375rem;
+  }
+
+  .preview figcaption {
+    margin-block-start: 0.5rem;
+  }
+
+  .signature {
+    grid-area: 4 / 1;
+    justify-self: center;
+    max-inline-size: none;
+    padding-block: 2.85rem;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 24rem) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .sections {
+    grid-area: 2 / 1;
+    justify-self: start;
+    padding-block-start: 0.25rem;
+  }
+
+  .languages {
+    grid-area: 1 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.download {
+    transition: background-color 150ms, scale 150ms;
+  }
+
+  a.download:active {
+    scale: 0.96;
+  }
+}
+
+@media (forced-colors: active) {
+  .download {
+    border: 1px solid ButtonText;
+  }
+}
