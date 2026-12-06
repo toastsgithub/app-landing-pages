@@ -302,12 +302,6 @@ a.download:hover {
   transform: translateX(50%) rotate(45deg);
 }
 
-.downloadAccess {
-  margin-block-start: 0.4rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
 .preview {
   --phone-width: clamp(13.75rem, 23.4985cqw, 19.5625rem);
 

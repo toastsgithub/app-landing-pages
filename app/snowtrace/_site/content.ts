@@ -35,7 +35,6 @@ export const content = {
     mobileIntroduction: ["用图文记下此刻，", "用日历和标签找回那一天。"],
     download: {
       label: "下载 Android 版",
-      access: "下载需要 GitHub 仓库访问权限。",
     },
     preview: {
       ...timelineImage,
@@ -60,7 +59,6 @@ export const content = {
     mobileIntroduction: ["Save it in words and photos.", "Find it again by date or tag."],
     download: {
       label: "Get it for Android",
-      access: "Requires GitHub repository access.",
     },
     preview: {
       ...timelineImage,
