@@ -19,8 +19,8 @@ Set `SNOWTRACE_ANDROID_URL_ZH` and `SNOWTRACE_ANDROID_URL_EN` before building to
 
 ## Snowtrace assets
 
-The timeline and tag sidebar are genuine Chinese-language Android captures from the Snowtrace promotional demo vault. They are resized for the web. The journal story and calendar dates come from the same sample data. The site uses the app’s own Android launcher icon.
+The timeline is a genuine Chinese-language Android capture from the Snowtrace promotional demo vault. It is resized for the web. The page uses the app’s own Android launcher icon.
 
-- Coffee photograph by Nathan Dumlao. [Unsplash photo](https://unsplash.com/photos/cappuccino-coffee-in-mug-tA90pRfL2gM)
-- Forest photograph by Kristaps Grundsteins. [Unsplash photo](https://unsplash.com/photos/a-path-through-a-forest-with-lots-of-trees-2mq6Oxhx5cg)
-- Both photographs use the [Unsplash License](https://unsplash.com/license). Nunito is distributed with the [SIL Open Font License](public/snowtrace/nunito-OFL.txt).
+- Coffee photograph within the app capture by Nathan Dumlao. [Unsplash photo](https://unsplash.com/photos/cappuccino-coffee-in-mug-tA90pRfL2gM)
+- Forest photograph within the app capture by Kristaps Grundsteins. [Unsplash photo](https://unsplash.com/photos/a-path-through-a-forest-with-lots-of-trees-2mq6Oxhx5cg)
+- Both photographs use the [Unsplash License](https://unsplash.com/license). The Chiron GoRound TC webfont is a Google Fonts subset for the landing-page copy, distributed under the [SIL Open Font License](public/snowtrace/chiron-goround-OFL.txt).
