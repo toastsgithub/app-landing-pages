@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App landing pages
 
-## Getting Started
+This Next.js site uses the App Router. Snowtrace is available at `/snowtrace/zh` and `/snowtrace/en`. The root and `/snowtrace` temporarily redirect to Chinese. Snowtrace’s shared layout, components, and locale content live in `app/snowtrace/_site`. Place future products in their own route prefixes.
 
-First, run the development server:
+## Local checks
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm ci
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Download and site URLs
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `SNOWTRACE_ANDROID_URL_ZH` and `SNOWTRACE_ANDROID_URL_EN` before building to provide approved public HTTPS download destinations for each locale. An empty or invalid value displays the locale’s unavailable state. The page evaluates these values during the build.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`SNOWTRACE_SITE_URL` optionally sets the origin for canonical and alternate-language URLs. Vercel builds use `VERCEL_URL` by default, when available.
 
-## Learn More
+## Snowtrace assets
 
-To learn more about Next.js, take a look at the following resources:
+The timeline and tag sidebar are genuine Chinese-language Android captures from the Snowtrace promotional demo vault. They are resized for the web. The journal story and calendar dates come from the same sample data. The site uses the app’s own Android launcher icon.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Coffee photograph by Nathan Dumlao. [Unsplash photo](https://unsplash.com/photos/cappuccino-coffee-in-mug-tA90pRfL2gM)
+- Forest photograph by Kristaps Grundsteins. [Unsplash photo](https://unsplash.com/photos/a-path-through-a-forest-with-lots-of-trees-2mq6Oxhx5cg)
+- Both photographs use the [Unsplash License](https://unsplash.com/license). Nunito is distributed with the [SIL Open Font License](public/snowtrace/nunito-OFL.txt).
