@@ -10,9 +10,9 @@ export const paths = {
 export const assetPath = "/snowtrace";
 
 const timelineImage = {
-  src: `${assetPath}/timeline.webp`,
-  width: 810,
-  height: 1800,
+  src: `${assetPath}/timeline-multiphoto.webp`,
+  width: 594,
+  height: 1324,
 };
 
 export const content = {
@@ -37,7 +37,7 @@ export const content = {
     },
     preview: {
       ...timelineImage,
-      alt: "雪泥笔记时间线的真实截图：按日期排列的咖啡与林间散步图文笔记",
+      alt: "雪泥笔记时间线，按日期展示咖啡、街景与树影的多图笔记",
     },
     platform: "为 Android 上的日常记录而设计",
     signature: "雪泥笔记 / 移动应用",
@@ -63,7 +63,7 @@ export const content = {
     },
     preview: {
       ...timelineImage,
-      alt: "Snowtrace timeline in Chinese, showing dated journal entries with photos of coffee and a forest walk",
+      alt: "Snowtrace timeline in Chinese, showing dated journal entries with multiple photos of coffee, a street, and trees",
       caption: "App preview shown in Chinese.",
     },
     platform: "Made for everyday journaling on Android",

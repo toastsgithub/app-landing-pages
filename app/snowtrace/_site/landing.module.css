@@ -13,8 +13,8 @@
   --muted: #504857;
   --quiet: #625b6c;
   --focus: #6742a5;
-  --text-inset: clamp(1.25rem, 3.98vw, 4.5rem);
-  --panel-inset: clamp(0.5rem, 1.275vw, 1.0625rem);
+  --text-inset: clamp(1.25rem, 3.98cqw, 4.5rem);
+  --panel-inset: clamp(0.5rem, 1.275cqw, 1.0625rem);
 
   min-block-size: 100vh;
   background: var(--paper);
@@ -22,6 +22,13 @@
   font-family: "Chiron GoRound", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   line-height: 1.55;
   overflow-wrap: anywhere;
+}
+
+.container {
+  position: relative;
+  inline-size: min(100%, 1332px);
+  margin-inline: auto;
+  container-type: inline-size;
 }
 
 .site :focus-visible {
@@ -67,14 +74,14 @@
 
 .brand {
   gap: 0.625rem;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-size: clamp(1.25rem, 2cqw, 1.625rem);
   font-weight: 600;
   line-height: 1.2;
 }
 
 .brand img {
   flex: none;
-  inline-size: clamp(1.8125rem, 2.75vw, 2.25rem);
+  inline-size: clamp(1.8125rem, 2.75cqw, 2.25rem);
   block-size: auto;
   border-radius: 22%;
 }
@@ -128,8 +135,8 @@
 .headline {
   grid-area: 1 / 1;
   max-inline-size: 59%;
-  min-block-size: clamp(17.5rem, 27.55vw, 22.9375rem);
-  padding-block: clamp(1.625rem, 3.1vw, 2.625rem) 1.375rem;
+  min-block-size: clamp(17.5rem, 27.55cqw, 22.9375rem);
+  padding-block: clamp(1.625rem, 3.1cqw, 2.625rem) 1.375rem;
 }
 
 .eyebrow,
@@ -150,9 +157,9 @@
 }
 
 .headline h1 {
-  --first-line: clamp(2.75rem, 6.61vw, 5.5rem);
-  --second-line: clamp(2.75rem, 6.68vw, 5.5625rem);
-  --title-gap: clamp(0.65rem, 1.6vw, 1.5rem);
+  --first-line: clamp(2.75rem, 6.61cqw, 5.5rem);
+  --second-line: clamp(2.75rem, 6.68cqw, 5.5625rem);
+  --title-gap: clamp(0.65rem, 1.6cqw, 1.5rem);
 
   margin-block-start: 0.9375rem;
   margin-inline-start: -0.055em;
@@ -163,9 +170,9 @@
 }
 
 .site[data-locale="zh"] h1 {
-  --first-line: clamp(3rem, 7.583vw, 6.3125rem);
-  --second-line: clamp(3rem, 8.108vw, 6.75rem);
-  --title-gap: clamp(0.45rem, 0.97vw, 0.8125rem);
+  --first-line: clamp(3rem, 7.583cqw, 6.3125rem);
+  --second-line: clamp(3rem, 8.108cqw, 6.75rem);
+  --title-gap: clamp(0.45rem, 0.97cqw, 0.8125rem);
 
   letter-spacing: -0.058em;
 }
@@ -189,7 +196,7 @@
   position: relative;
   grid-area: 2 / 1 / 4;
   overflow: hidden;
-  min-block-size: clamp(23.75rem, 34.55vw, 28.75rem);
+  min-block-size: clamp(23.75rem, 34.55cqw, 28.75rem);
   margin-inline: var(--panel-inset);
   border-radius: 1.25rem;
   background: var(--lavender);
@@ -214,20 +221,20 @@
   grid-area: 2 / 1;
   max-inline-size: min(55%, 37rem);
   align-self: start;
-  padding-block: clamp(1.5rem, 3vw, 2.5rem) 1.25rem;
+  padding-block: clamp(1.5rem, 3cqw, 2.5rem) 1.25rem;
 }
 
 .lead {
-  font-size: clamp(1.125rem, 2.03vw, 1.6875rem);
+  font-size: clamp(1.125rem, 2.03cqw, 1.6875rem);
   font-weight: 500;
   line-height: 1.2;
 }
 
 .desktopDescription,
 .mobileDescription {
-  margin-block: clamp(1rem, 1.75vw, 1.4375rem) clamp(1.5rem, 2.9vw, 2.4375rem);
+  margin-block: clamp(1rem, 1.75cqw, 1.4375rem) clamp(1.5rem, 2.9cqw, 2.4375rem);
   color: var(--muted);
-  font-size: clamp(1rem, 1.51vw, 1.25rem);
+  font-size: clamp(1rem, 1.51cqw, 1.25rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -302,31 +309,32 @@ a.download:hover {
 }
 
 .preview {
+  --phone-width: clamp(13.75rem, 23.4985cqw, 19.5625rem);
+
   z-index: 1;
   grid-area: 1 / 1 / 4;
   justify-self: end;
   align-self: start;
-  inline-size: clamp(13.75rem, 26.43vw, 22rem);
+  inline-size: var(--phone-width);
   margin-block: 3.5rem 1.5rem;
-  margin-inline-end: 9.38vw;
+  margin-inline-end: calc(22.5976cqw - var(--phone-width) / 2);
   text-align: center;
 }
 
 .phone {
   overflow: hidden;
-  aspect-ratio: 352 / 678;
+  aspect-ratio: 313 / 678;
   transform: rotate(2deg);
-  border: clamp(5px, 0.6vw, 8px) solid #2a2e29;
-  border-radius: clamp(1.75rem, 3.3vw, 2.75rem);
-  background: #eeeff0;
+  border: clamp(5px, 0.601cqw, 8px) solid #2a2e29;
+  border-radius: clamp(1.75rem, 3.3cqw, 2.75rem);
+  background: #f7f8f7;
   box-shadow: 0 20px 40px rgb(39 54 32 / 9%);
 }
 
 .phone img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
-  object-position: 50% 62%;
+  object-fit: contain;
 }
 
 .preview figcaption {
@@ -395,14 +403,14 @@ a.download:hover {
   }
 
   .headline h1 {
-    --first-line: clamp(2.2rem, 11.3vw, 4.5rem);
-    --second-line: clamp(2.2rem, 11.3vw, 4.5rem);
+    --first-line: clamp(2.2rem, 11.3cqw, 4.5rem);
+    --second-line: clamp(2.2rem, 11.3cqw, 4.5rem);
     --title-gap: 0.1875rem;
   }
 
   .site[data-locale="zh"] h1 {
-    --first-line: clamp(2.75rem, 14.36vw, 4.5rem);
-    --second-line: clamp(2.75rem, 14.87vw, 4.625rem);
+    --first-line: clamp(2.75rem, 14.36cqw, 4.5rem);
+    --second-line: clamp(2.75rem, 14.87cqw, 4.625rem);
     --title-gap: 0.1875rem;
   }
 
@@ -447,12 +455,12 @@ a.download:hover {
   .preview {
     grid-area: 3 / 1;
     justify-self: center;
-    inline-size: min(62.57%, 15.25rem);
+    inline-size: min(55.64%, 13.5625rem);
     margin: 1.125rem 0 0;
   }
 
   .phone {
-    aspect-ratio: 244 / 470;
+    aspect-ratio: 217 / 470;
     transform: none;
     border-width: 5px;
     border-radius: 1.9375rem;
