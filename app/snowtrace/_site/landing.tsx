@@ -5,11 +5,10 @@ import styles from "./landing.module.css";
 function Download({ copy }: { copy: (typeof content)[Locale]["download"] }) {
   return (
     <div>
-      <a className={styles.download} href={androidDownloadUrl} aria-describedby="download-access">
+      <a className={styles.download} href={androidDownloadUrl}>
         <span className={styles.downloadIcon} aria-hidden="true" />
         {copy.label}
       </a>
-      <p className={styles.downloadAccess} id="download-access">{copy.access}</p>
     </div>
   );
 }
